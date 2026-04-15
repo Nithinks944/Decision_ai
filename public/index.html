@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decision AI – Smart Mobility Assistant</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="/script.js"></script>
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <main class="app-shell" id="appShell">
+    <section class="hero-card">
+      <div>
+        <p class="eyebrow">Smart Mobility Assistant</p>
+        <h1>Decision AI</h1>
+        <p class="hero-copy">Fast travel decisions powered by simple AI rules, Google Maps, and emergency prioritization.</p>
+      </div>
+      <a class="ghost-link" href="/about.html">About this system</a>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="panel control-panel">
+        <div class="panel-header">
+          <h2>Trip Inputs</h2>
+          <span class="status-pill" id="trafficBadge">Low</span>
+        </div>
+
+        <div class="field-group">
+          <label for="origin">From</label>
+          <input id="origin" type="text" placeholder="Enter starting point" />
+          <button class="text-button" id="useLocationBtn" type="button">Use current location</button>
+        </div>
+
+        <div class="field-group">
+          <label for="destination">To</label>
+          <input id="destination" type="text" placeholder="Enter destination" />
+        </div>
+
+        <div class="field-group">
+          <label for="traffic">Traffic Level</label>
+          <select id="traffic">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="speed">Speed (km/h)</label>
+          <input id="speed" type="number" min="0" max="300" step="1" placeholder="Enter speed" />
+        </div>
+
+        <button class="emergency-toggle" id="emergencyToggle" type="button" aria-pressed="false">
+          🚑 Emergency Mode
+        </button>
+        <p class="emergency-status" id="emergencyStatus">Emergency Mode Inactive</p>
+
+        <button class="primary-button" id="getDecisionBtn" type="button">Get Decision</button>
+        <p class="error-message" id="errorMessage" aria-live="polite"></p>
+      </div>
+
+      <div class="panel map-panel">
+        <div class="panel-header">
+          <h2>Map Preview</h2>
+          <span class="status-pill subtle">Google Maps</span>
+        </div>
+        <div id="map" class="map-canvas"></div>
+        <p class="map-note" id="mapNote">Loading map configuration...</p>
+      </div>
+    </section>
+
+    <section class="panel result-panel" id="resultPanel">
+      <div class="panel-header">
+        <h2>Decision Output</h2>
+        <span class="status-pill" id="decisionBadge">Awaiting input</span>
+      </div>
+      <div class="loading-row hidden" id="loadingRow">
+        <span class="spinner"></span>
+        <span>Calculating decision...</span>
+      </div>
+      <div class="result-card neutral" id="resultCard">
+        <h3 id="decisionText">No decision yet</h3>
+        <p id="messageText">Enter trip details and request a recommendation.</p>
+        <div class="result-meta">
+          <div>
+            <span class="meta-label">Distance</span>
+            <span class="meta-value" id="distanceText">--</span>
+          </div>
+          <div>
+            <span class="meta-label">ETA</span>
+            <span class="meta-value" id="etaText">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
